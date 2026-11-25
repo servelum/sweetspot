@@ -4,27 +4,53 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "Engine/DataTable.h"
+#include "SweetSpotZone.h"
 #include "SweetSpotAbilityComponent.generated.h"
 
-
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class SWEETSPOTABILITY_API USweetSpotAbilityComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
-public:	
-	// Sets default values for this component's properties
+public:
 	USweetSpotAbilityComponent();
-	UFUNCTION(BlueprintCallable, Category = "SweetSpot")
-	void TriggerAbility();
+
+	virtual void TickComponent(
+		float DeltaTime,
+		ELevelTick TickType,
+		FActorComponentTickFunction* ThisTickFunction) override;
+
+	UFUNCTION(BlueprintCallable, Category = "Sweet Spot")
+	void HandleAbilityInput();
+
+	UFUNCTION(BlueprintPure, Category = "Sweet Spot")
+	bool HasActiveZone() const;
+
+	UFUNCTION(BlueprintPure, Category = "Sweet Spot")
+	bool IsOnCooldown() const { return CooldownRemaining > 0.0f; }
+
+	UFUNCTION(BlueprintPure, Category = "Sweet Spot")
+	float GetCooldownRemaining() const { return CooldownRemaining; }
 
 protected:
-	// Called when the game starts
-	virtual void BeginPlay() override;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sweet Spot")
+	TSubclassOf<ASweetSpotZone> ZoneClass;
 
-public:	
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sweet Spot")
+	FSweetSpotAbilityConfig DefaultConfig;
 
-		
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Sweet Spot")
+	FDataTableRowHandle TuningPreset;
+
+private:
+	void CastAbility();
+	FSweetSpotAbilityConfig ResolveConfig() const;
+	FVector ComputeTargetLocation(float MaxRange) const;
+
+	UPROPERTY()
+	TObjectPtr<ASweetSpotZone> ActiveZone = nullptr;
+
+	FSweetSpotAbilityConfig ActiveConfig;
+	float CooldownRemaining = 0.0f;
 };

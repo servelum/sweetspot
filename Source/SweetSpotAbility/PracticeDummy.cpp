@@ -9,6 +9,7 @@ APracticeDummy::APracticeDummy()
 	PrimaryActorTick.bCanEverTick = true;
 
 	MeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
+	MeshComponent->SetGenerateOverlapEvents(true);
 	RootComponent = MeshComponent;
 }
 
