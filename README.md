@@ -2,6 +2,8 @@
  
 This is a timing-based area ability written in Unreal Engine 5 (C++ and Blueprints), with swappable tuning presets, multi-target slows and stuns, and a minimal HUD.
  
+https://github.com/user-attachments/assets/e16faa07-b295-4aea-a9b8-de10e5c0ab80
+
 The ability is cast in two parts. The first press drops a zone where the crosshair is aimed, and anything inside it is slowed. Pressing again during a short gold timing window detonates the zone and stuns every target still standing in it. Recasting too early, or letting the zone expire, ends it without a stun.
  
 ## Features
