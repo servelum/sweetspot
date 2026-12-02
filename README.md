@@ -15,7 +15,7 @@ The ability is cast in two parts. The first press drops a zone where the crossha
 - A minimal HUD with a green center crosshair and a `Q` status indicator (`Q: Ready`, gold `Q: Recast`, or a cooldown countdown)
 ## Requirements
 - Unreal Engine 5.8
-- Visual Studio 2022 with the **Desktop development with C++** and **Game development with C++** workloads
+- Visual Studio 2026 with the **Desktop development with C++** and **Game development with C++** workloads
 - No external plugins or third-party dependencies
 ## Building and running
 Clone the repository and open `SweetSpotAbility.uproject` in Unreal Editor. If Unreal asks to rebuild modules, click **Yes**. Alternatively, right-click `SweetSpotAbility.uproject`, select **Generate Visual Studio project files**, and build the `Development Editor` target from Visual Studio first.
